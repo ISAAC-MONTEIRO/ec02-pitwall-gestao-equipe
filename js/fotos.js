@@ -6,7 +6,7 @@
  * Detalhes de formato e tamanho em assets/img/README.md.
  */
 const FOTOS = {
-  hero: null,    // pit stop ou box com mecânicos trabalhando no carro
-  equipe: null,  // garagem / paddock com a equipe
-  pitwall: null, // muro dos boxes (pit wall) com engenheiros e monitores
+  hero: 'assets/img/hero.jpg',       // Muyenda Burnett / Unsplash
+  equipe: 'assets/img/equipe.jpg',   // Edgar / Unsplash
+  pitwall: 'assets/img/pitwall.jpg', // BHARAT VISHAWAKARMA / Unsplash
 };

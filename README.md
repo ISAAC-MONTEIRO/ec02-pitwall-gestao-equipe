@@ -106,6 +106,7 @@ são elementos gráficos, não dados.
 
 ## Créditos visuais
 
+Fotografias do Unsplash (Licença Unsplash); autores e links em `assets/img/README.md`.
 Ilustrações e texturas (telemetria, fibra de carbono, ícones) feitas em SVG/CSS para este
-projeto. Fontes Barlow Condensed e Hanken Grotesk (Google Fonts, licença OFL). Nenhuma marca
-ou imagem oficial de FIA, Fórmula 1 ou equipes é usada.
+projeto. Fontes Barlow Condensed e Hanken Grotesk (Google Fonts, licença OFL). Nenhum logotipo da FIA, da Fórmula 1 ou de equipes faz parte da identidade visual;
+as fotos de pista podem mostrar carros e patrocinadores reais, apenas como ambientação.

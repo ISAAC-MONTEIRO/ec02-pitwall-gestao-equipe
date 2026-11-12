@@ -14,4 +14,10 @@ com atribuição) e registre autor e link abaixo. Evite logotipos oficiais em de
 
 ## Créditos
 
-_(nenhuma foto adicionada ainda)_
+Todas sob a [Licença Unsplash](https://unsplash.com/license): uso gratuito, sem atribuição obrigatória (o crédito é dado por cortesia).
+
+| Arquivo | Autor | Página |
+|---|---|---|
+| `hero.jpg` | Muyenda Burnett | https://unsplash.com/photos/c9wRhU_s6KE |
+| `equipe.jpg` | Edgar | https://unsplash.com/photos/oSQGlIBvw3s |
+| `pitwall.jpg` | BHARAT VISHAWAKARMA | https://unsplash.com/photos/v05yM6hIXbo |
