@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pit Wall · Escuderia Vértice</title>
+  <meta name="description" content="Cadastro, edição e relatórios da equipe da Escuderia Vértice.">
+  <meta name="theme-color" content="#08090A">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308090A'/%3E%3Cpath d='M5 8 H12 L16 20 L20 8 H27 L19 26 H13 Z' fill='%2300E0C6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,500;0,600;0,700;0,800;1,700&family=Hanken+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#equipe">Pular para a equipe</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#topo" aria-label="Escuderia Vértice, Pit Wall, início">
+      <svg class="nav__logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 6 H11 L16 20 L21 6 H29 L19 27 H13 Z"/></svg>
+      <span>Vértice<small>Pit Wall · Gestão de equipe</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#equipe">Equipe</a>
+      <a href="#relatorios">Relatórios</a>
+      <a href="#box">Box</a>
+    </nav>
+    <button class="btn btn--sm" type="button" data-action="novo"><span>Novo membro</span></button>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero carbon" id="topo" aria-labelledby="hero-title">
+      <div class="hero__photo" data-foto="hero" aria-hidden="true"></div>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><b>Escuderia Vértice</b> · Pit Wall_</p>
+          <h1 class="display" id="hero-title">
+            <span class="display__line">A equipe que</span>
+            <span class="display__line display__line--accent">faz o carro</span>
+            <span class="display__line display__line--light">andar.</span>
+          </h1>
+          <p class="lead">Cadastre, ajuste e acompanhe cada pessoa do box ao muro dos boxes. Os relatórios se atualizam a cada mudança.</p>
+          <p class="actions">
+            <button class="btn" type="button" data-action="novo"><span>Cadastrar membro</span><i aria-hidden="true">→</i></button>
+            <a class="btn btn--ghost" href="#equipe"><span>Ver a equipe</span><i aria-hidden="true">↓</i></a>
+          </p>
+        </div>
+
+        <aside class="panel" aria-label="Painel de telemetria da equipe">
+          <header class="panel__head">
+            <span class="panel__live" aria-hidden="true"></span>
+            <p>Telemetria da equipe</p>
+            <p class="panel__tag">Volta 01</p>
+          </header>
+          <svg class="trace" viewBox="0 0 600 220" role="img" aria-label="Traçado ilustrativo de velocidade ao longo de uma volta, dividido em três setores">
+            <g class="trace__grid">
+              <path d="M0 40 H600 M0 90 H600 M0 140 H600 M0 190 H600"/>
+            </g>
+            <g class="trace__sectors">
+              <path d="M200 10 V210 M400 10 V210"/>
+              <text x="12" y="24">S1</text><text x="212" y="24">S2</text><text x="412" y="24">S3</text>
+            </g>
+            <path class="trace__throttle" d="M0 70 L100 66 L120 180 L150 186 L170 120 L250 70 L262 176 L296 180 L320 100 L430 66 L444 196 L474 200 L500 130 L600 72"/>
+            <path class="trace__speed" id="trace-speed" pathLength="1" d="M0 64 L60 46 L110 40 L132 150 L152 162 L176 112 L230 62 L258 56 L280 132 L302 142 L332 84 L382 48 L430 44 L452 172 L472 180 L502 124 L560 64 L600 54"/>
+            <circle class="trace__dot" r="5">
+              <animateMotion dur="7s" repeatCount="indefinite"><mpath href="#trace-speed"/></animateMotion>
+            </circle>
+          </svg>
+          <dl class="kpis">
+            <div><dt>membros</dt><dd data-kpi="total">0</dd></div>
+            <div><dt>folha mensal</dt><dd data-kpi="folha">R$ 0</dd></div>
+            <div><dt>salário médio</dt><dd data-kpi="media">–</dd></div>
+          </dl>
+          <p class="panel__note">Traçado ilustrativo. Os números abaixo dele vêm dos cadastros.</p>
+        </aside>
+      </div>
+
+      <div class="marquee" aria-label="Funções de uma equipe de corrida">
+        <div class="marquee__track">
+          <span>Chefe de equipe</span><span>Engenheiro de corrida</span><span>Estrategista</span><span>Mecânico de box</span><span>Engenheiro de desempenho</span><span>Aerodinamicista</span><span>Coordenador de logística</span>
+          <span aria-hidden="true">Chefe de equipe</span><span aria-hidden="true">Engenheiro de corrida</span><span aria-hidden="true">Estrategista</span><span aria-hidden="true">Mecânico de box</span><span aria-hidden="true">Engenheiro de desempenho</span><span aria-hidden="true">Aerodinamicista</span><span aria-hidden="true">Coordenador de logística</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EQUIPE (CRUD) ===================== -->
+    <section class="section section--graphite" id="equipe" aria-labelledby="equipe-title">
+      <div class="section__photo" data-foto="equipe" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="bracket-head">
+          <p class="eyebrow"><b>Equipe</b> cadastrada_</p>
+          <h2 class="h2" id="equipe-title">Quem está no box. <span class="light">Do muro dos boxes à garagem.</span></h2>
+        </div>
+
+        <div class="controls">
+          <div class="search">
+            <label class="sr" for="busca">Buscar por nome ou ID</label>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
+            <input id="busca" type="search" placeholder="Nome ou ID (ex.: 3)" autocomplete="off">
+            <output class="search__count" id="busca-total" for="busca"></output>
+          </div>
+          <div class="controls__btns">
+            <button class="btn" type="button" data-action="novo"><span>Novo membro</span><i aria-hidden="true">+</i></button>
+            <button class="btn btn--ghost" type="button" id="btn-demo"><span>Carregar dados ilustrativos</span></button>
+          </div>
+        </div>
+        <p class="controls__note">Os dados ficam só nesta sessão e somem ao recarregar a página.</p>
+
+        <div class="monitor" id="monitor">
+          <div class="monitor__bar" aria-hidden="true">
+            <span>PIT WALL · MONITOR 02</span><span class="monitor__clock" id="clock">--:--:--</span>
+          </div>
+          <table class="monitor__table">
+            <caption class="sr">Funcionários cadastrados</caption>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Nome</th>
+                <th scope="col">Idade</th>
+                <th scope="col">Cargo</th>
+                <th scope="col">Salário</th>
+                <th scope="col"><span class="sr">Ações</span></th>
+              </tr>
+            </thead>
+            <tbody id="tabela-funcionarios"></tbody>
+          </table>
+          <div class="empty" id="empty">
+            <svg class="empty__icon" viewBox="0 0 120 80" aria-hidden="true">
+              <rect x="6" y="34" width="108" height="20" rx="2"/>
+              <path d="M18 34 V20 H40 V34 M80 34 V24 H102 V34"/>
+              <circle cx="28" cy="60" r="12"/><circle cx="92" cy="60" r="12"/>
+              <path class="empty__wrench" d="M60 8 l6 6 -10 10 -6 -6 z"/>
+            </svg>
+            <p class="h3" id="empty-title">Box vazio.</p>
+            <p class="empty__text" id="empty-text">Nenhum membro cadastrado. Cadastre o primeiro ou carregue os dados ilustrativos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RELATÓRIOS ===================== -->
+    <section class="section section--paper" id="relatorios" aria-labelledby="relatorios-title">
+      <div class="wrap">
+        <header class="split-head">
+          <div>
+            <p class="eyebrow"><b>Relatórios</b> de equipe_</p>
+            <h2 class="h2" id="relatorios-title">Leitura de dados <span class="light">no fim de cada sessão.</span></h2>
+          </div>
+          <p class="split-head__text">Quatro leituras da equipe, recalculadas sempre que alguém entra, muda ou sai. Use os botões para destacar uma delas.</p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Relatórios">
+          <button class="tab is-active" role="tab" aria-selected="true" aria-controls="rel-acima" id="tab-acima" data-tab="acima"><b>01</b> Salário acima de R$ 5.000</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="rel-media" id="tab-media" data-tab="media" tabindex="-1"><b>02</b> Média salarial</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="rel-cargos" id="tab-cargos" data-tab="cargos" tabindex="-1"><b>03</b> Cargos únicos</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="rel-nomes" id="tab-nomes" data-tab="nomes" tabindex="-1"><b>04</b> Nomes em maiúsculo</button>
+        </div>
+
+        <div class="cols">
+          <article class="col is-active" id="rel-acima" role="tabpanel" aria-labelledby="tab-acima" data-panel="acima">
+            <p class="col__method">Filtro · acima de R$ 5.000</p>
+            <h3 class="col__title">Salário acima de R$ 5.000</h3>
+            <p class="col__big" data-rel="acima-total">0</p>
+            <ul class="list" data-rel="acima"></ul>
+          </article>
+          <article class="col" id="rel-media" role="tabpanel" aria-labelledby="tab-media" data-panel="media">
+            <p class="col__method">Soma ÷ total de membros</p>
+            <h3 class="col__title">Média salarial</h3>
+            <p class="col__big" data-rel="media">–</p>
+            <div class="spread" aria-hidden="true">
+              <span class="spread__track"><i class="spread__mark" data-rel="media-mark"></i></span>
+              <span class="spread__labels"><small data-rel="min">mín.</small><small data-rel="max">máx.</small></span>
+            </div>
+            <p class="col__foot" data-rel="media-foot">Sem membros cadastrados.</p>
+          </article>
+          <article class="col" id="rel-cargos" role="tabpanel" aria-labelledby="tab-cargos" data-panel="cargos">
+            <p class="col__method">Sem repetição</p>
+            <h3 class="col__title">Cargos únicos</h3>
+            <p class="col__big" data-rel="cargos-total">0</p>
+            <ul class="chips" data-rel="cargos"></ul>
+          </article>
+          <article class="col" id="rel-nomes" role="tabpanel" aria-labelledby="tab-nomes" data-panel="nomes">
+            <p class="col__method">Caixa alta</p>
+            <h3 class="col__title">Nomes em maiúsculo</h3>
+            <p class="col__big" data-rel="nomes-total">0</p>
+            <ol class="caps" data-rel="nomes"></ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BOX (como funciona) ===================== -->
+    <section class="section section--dark" id="box" aria-labelledby="box-title">
+      <div class="section__photo" data-foto="pitwall" aria-hidden="true"></div>
+      <div class="wrap box">
+        <div class="bracket-head">
+          <p class="eyebrow"><b>Box</b> em três tempos_</p>
+          <h2 class="h2" id="box-title">Entrar, ajustar, <span class="light">sair na frente.</span></h2>
+        </div>
+        <ol class="stops" data-stagger>
+          <li class="stop">
+            <span class="stop__time">0,8s</span>
+            <h3 class="h3">Cadastrar</h3>
+            <p>Nome, idade, cargo e salário entram por um formulário validado, aberto em pop-up.</p>
+          </li>
+          <li class="stop">
+            <span class="stop__time">1,4s</span>
+            <h3 class="h3">Ajustar</h3>
+            <p>Editar reabre o formulário já preenchido. Excluir pede confirmação antes de tirar alguém do box.</p>
+          </li>
+          <li class="stop stop--accent">
+            <span class="stop__time">2,0s</span>
+            <h3 class="h3">Analisar</h3>
+            <p>Os relatórios recalculam salários, médias, cargos e nomes sempre que a equipe muda.</p>
+          </li>
+        </ol>
+        <p class="box__note">Tempos ilustrativos, usados como marcação visual das etapas.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="foot" aria-label="Rodapé">
+    <div class="wrap">
+      <p class="foot__mark" aria-hidden="true">Vértice</p>
+      <div class="foot__cols">
+        <div>
+          <h2 class="eyebrow">Projeto</h2>
+          <p>Estudo de caso EC02 · Gestão de funcionários. Trabalho acadêmico.</p>
+        </div>
+        <div>
+          <h2 class="eyebrow">Navegação</h2>
+          <ul role="list"><li><a class="link" href="#equipe">Equipe</a></li><li><a class="link" href="#relatorios">Relatórios</a></li><li><a class="link" href="#box">Box</a></li></ul>
+        </div>
+        <div>
+          <h2 class="eyebrow">Aviso</h2>
+          <p>A Escuderia Vértice é fictícia. Nomes, cargos e salários da carga de demonstração são ilustrativos. Sem vínculo com a FIA, a Fórmula 1 ou equipes.</p>
+        </div>
+      </div>
+      <p class="foot__legal">© 2026 · Projeto acadêmico</p>
+    </div>
+  </footer>
+
+  <!-- ===================== POP-UP: CADASTRO / EDIÇÃO ===================== -->
+  <dialog class="modal" id="modal-funcionario" aria-labelledby="modal-title">
+    <form class="modal__box" id="form-funcionario" method="dialog" novalidate>
+      <header class="modal__head">
+        <div>
+          <p class="eyebrow" id="modal-kicker"><b>Novo</b> cadastro_</p>
+          <h2 class="h3" id="modal-title">Novo membro da equipe</h2>
+        </div>
+        <button class="modal__close" type="button" data-close aria-label="Fechar">×</button>
+      </header>
+      <div class="modal__body">
+        <div class="field">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="off" maxlength="60" placeholder="Nome completo" required>
+          <p class="field__error" id="nome-erro" aria-live="polite"></p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="idade">Idade</label>
+            <input id="idade" name="idade" type="number" inputmode="numeric" min="16" max="80" step="1" placeholder="Ex.: 32" required>
+            <p class="field__error" id="idade-erro" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="salario">Salário (R$)</label>
+            <input id="salario" name="salario" type="number" inputmode="decimal" min="1" step="0.01" placeholder="Ex.: 7500" required>
+            <p class="field__error" id="salario-erro" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cargo">Cargo</label>
+          <input id="cargo" name="cargo" type="text" list="cargos-sugeridos" autocomplete="off" maxlength="50" placeholder="Ex.: Engenheiro de corrida" required>
+          <datalist id="cargos-sugeridos">
+            <option value="Chefe de equipe"></option>
+            <option value="Engenheiro de corrida"></option>
+            <option value="Estrategista"></option>
+            <option value="Mecânico de box"></option>
+            <option value="Engenheiro de desempenho"></option>
+            <option value="Aerodinamicista"></option>
+            <option value="Coordenador de logística"></option>
+          </datalist>
+          <p class="field__error" id="cargo-erro" aria-live="polite"></p>
+        </div>
+        <p class="modal__hint" id="preview" aria-live="polite"></p>
+      </div>
+      <footer class="modal__foot">
+        <button class="btn btn--ghost" type="button" data-close><span>Cancelar</span></button>
+        <button class="btn" type="submit" id="btn-salvar"><span class="btn__label">Cadastrar</span><i aria-hidden="true">→</i></button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ===================== POP-UP: CONFIRMAR EXCLUSÃO ===================== -->
+  <dialog class="modal modal--sm" id="modal-confirmar" aria-labelledby="confirmar-title">
+    <div class="modal__box">
+      <header class="modal__head">
+        <div>
+          <p class="eyebrow"><b>Confirmar</b> exclusão_</p>
+          <h2 class="h3" id="confirmar-title">Remover da equipe?</h2>
+        </div>
+        <button class="modal__close" type="button" data-close aria-label="Fechar">×</button>
+      </header>
+      <div class="modal__body"><p id="confirmar-texto"></p></div>
+      <footer class="modal__foot">
+        <button class="btn btn--ghost" type="button" data-close><span>Cancelar</span></button>
+        <button class="btn btn--danger" type="button" id="btn-confirmar"><span>Excluir</span></button>
+      </footer>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <script src="js/fotos.js"></script>
+  <script src="js/Funcionario.js"></script>
+  <script src="js/relatorios.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

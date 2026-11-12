@@ -1,0 +1,8 @@
+{
+  "name": "EC_02 · ambiente de desenvolvimento",
+  "image": "mcr.microsoft.com/devcontainers/base:alpine",
+  "features": { "ghcr.io/devcontainers/features/node:1": { "version": "lts" } },
+  "forwardPorts": [8082],
+  "postStartCommand": "npx --yes http-server -p 8082 -c-1 .",
+  "customizations": { "vscode": { "extensions": ["ritwickdey.LiveServer"] } }
+}
