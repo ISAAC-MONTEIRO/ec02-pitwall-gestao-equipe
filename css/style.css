@@ -18,6 +18,8 @@
   --on-accent: #04110F;
   --up: #B98CFF;   /* faixa acima de R$ 5.000 (cor de dado) */
   --danger: #FF5A4E;
+  --ok: #3DDC84;          /* acelerador e delta a favor (telemetria) */
+  --sector-slow: #FFD12E; /* setor mais lento que a melhor volta */
 
   --bg: var(--black);
   --fg: var(--white);
@@ -175,14 +177,61 @@ svg { display: block; max-width: 100%; }
 @keyframes live { 70% { box-shadow: 0 0 0 .5rem transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 .panel__note { margin: 0; font-size: var(--fs-label); color: var(--fg-3); }
 
-.trace { width: 100%; height: auto; }
-.trace__grid path { stroke: var(--line); stroke-width: 1; fill: none; }
-.trace__sectors path { stroke: var(--line-strong); stroke-dasharray: 3 5; fill: none; }
-.trace__sectors text { font: 600 13px var(--font-display); fill: var(--fg-3); letter-spacing: .1em; }
-.trace__throttle { fill: none; stroke: var(--up); stroke-width: 1.5; opacity: .5; stroke-linejoin: round; }
-.trace__speed { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2s .5s var(--ease) forwards; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 60%, transparent)); }
+/* leituras ao vivo da telemetria */
+.tele { display: grid; grid-template-columns: 1.3fr .8fr .8fr 1.1fr; border-block: 1px solid var(--line); }
+.tele__cell { display: grid; align-content: start; gap: .3rem; padding: var(--s-2) var(--s-3); min-width: 0; }
+.tele__cell:first-child { padding-left: 0; }
+.tele__cell + .tele__cell { border-left: 1px solid var(--line); }
+.tele__k { font: 600 .6875rem/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-3); }
+.tele__v { display: flex; align-items: baseline; gap: .3rem; }
+.tele__v b { font: 600 clamp(1.5rem, 2.3vw, 2.125rem)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.tele__v small { font: 600 .75rem/1 var(--font-display); letter-spacing: .08em; color: var(--fg-3); text-transform: uppercase; }
+.tele__cell:first-child b { color: var(--accent-text); }
+[data-tele="delta"].is-ganho { color: var(--ok); }
+[data-tele="delta"].is-perda { color: var(--danger); }
+.pedais { display: flex; gap: .35rem; height: clamp(1.5rem, 2.3vw, 2.125rem); }
+.pedal { position: relative; width: .7rem; background: color-mix(in srgb, var(--white) 10%, transparent); }
+.pedal i { position: absolute; inset: auto 0 0; height: 0; }
+.pedal--acel i { background: var(--ok); }
+.pedal--freio i { background: var(--danger); }
+
+/* gráfico de telemetria (montado por js/telemetria.js) */
+.trace { width: 100%; height: auto; overflow: visible; }
+.trace text { font-family: var(--font-display); font-weight: 600; letter-spacing: .06em; }
+.trace__grid { stroke: var(--line); stroke-width: 1; fill: none; }
+.trace__grid--fino { stroke-dasharray: 1 4; }
+.trace__tick { stroke: var(--line-strong); stroke-width: 1; }
+.trace__axis { font-size: 10px; fill: var(--fg-3); }
+.trace__lane { font-size: 9.5px; fill: var(--fg-2); letter-spacing: .12em; }
+.trace__sector { stroke: var(--line-strong); stroke-dasharray: 3 4; fill: none; }
+.trace__sbar.is-best { fill: var(--up); }
+.trace__sbar.is-slow { fill: var(--sector-slow); }
+.trace__stext { font-size: 11px; fill: var(--fg-2); }
+.trace__corner { font-size: 9px; fill: var(--fg-3); }
+.trace__ref { fill: none; stroke: var(--up); stroke-width: 1.75; stroke-linejoin: round; }
+.trace__speed { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2s .5s var(--ease) forwards; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent)); }
 @keyframes draw { to { stroke-dashoffset: 0; } }
+.trace__throttle { fill: color-mix(in srgb, var(--ok) 22%, transparent); stroke: var(--ok); stroke-width: 1.25; stroke-linejoin: round; }
+.trace__brake { fill: var(--danger); opacity: .9; }
+.trace__zero { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 2 3; }
+.trace__delta { fill: none; stroke: var(--sector-slow); stroke-width: 1.5; stroke-linejoin: round; }
+.trace__gear { fill: none; stroke: var(--white); stroke-width: 1.25; opacity: .75; }
+.trace__cursor path { stroke: var(--white); stroke-width: 1; opacity: .55; }
 .trace__dot { fill: var(--white); filter: drop-shadow(0 0 6px var(--accent)); }
+.trace__legend { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin: 0; padding: 0; list-style: none; font: 600 .6875rem/1 var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-3); }
+.trace__legend li { display: inline-flex; align-items: center; gap: .45rem; }
+.trace__legend li::before { content: ""; width: 1rem; height: 2px; background: currentColor; }
+.trace__legend .is-atual::before { background: var(--accent); }
+.trace__legend .is-ref::before { background: var(--up); }
+.trace__legend .is-acel::before { background: var(--ok); }
+.trace__legend .is-freio::before { background: var(--danger); height: .5rem; }
+.trace__legend .is-delta::before { background: var(--sector-slow); }
+.trace__legend b { color: var(--fg-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 30rem) {
+  .tele { grid-template-columns: 1fr 1fr; }
+  .tele__cell:nth-child(3) { border-left: 0; padding-left: 0; }
+  .tele__cell:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
 
 .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line-strong); }
 .kpis div { display: flex; flex-direction: column-reverse; gap: .25rem; padding: var(--s-3) var(--s-3) 0 0; min-width: 0; }
@@ -283,9 +332,8 @@ svg { display: block; max-width: 100%; }
 
 .empty { display: grid; justify-items: center; gap: var(--s-3); padding: var(--s-8) var(--s-5); text-align: center; }
 .empty[hidden] { display: none; }
-.empty__icon { width: 7rem; fill: none; stroke: var(--fg-2); stroke-width: 2; }
-.empty__wrench { fill: var(--accent); stroke: none; transform-origin: 58px 16px; animation: wrench 1.6s var(--ease) infinite alternate; }
-@keyframes wrench { to { rotate: 40deg; } }
+.empty__car { width: min(15rem, 70%); height: auto; color: var(--fg-2); overflow: visible; animation: idle .18s linear infinite alternate; }
+@keyframes idle { to { translate: 0 .5px; } }
 .empty__text { max-width: 46ch; margin: 0; color: var(--fg-2); }
 
 @media (max-width: 52rem) {
@@ -475,7 +523,7 @@ svg { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .js .reveal { opacity: 1; translate: none; }
-  .marquee__track, .progress, .empty__wrench, .panel__live { animation: none !important; }
+  .marquee__track, .progress, .empty__car, .panel__live { animation: none !important; }
   .marquee { overflow-x: auto; }
   .trace__speed { stroke-dashoffset: 0; }
 }

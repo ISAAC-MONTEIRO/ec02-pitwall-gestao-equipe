@@ -36,6 +36,7 @@ EC_02/
 │   ├── Funcionario.js      Ex. 1 e 2: classe com get/set, toString e atualizar()
 │   ├── relatorios.js       Ex. 4: filter, map, reduce e new Set()
 │   ├── app.js              Ex. 1, 2 e 3: CRUD, eventos onclick, arrow functions
+│   ├── telemetria.js       painel ilustrativo do topo (volta simulada, não usa os cadastros)
 │   └── fotos.js            slots opcionais de fotografia
 ├── assets/img/             fotos (opcionais), ver README da pasta
 ├── Dockerfile · nginx.conf · docker-compose.yml · .devcontainer/

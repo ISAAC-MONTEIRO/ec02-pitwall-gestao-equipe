@@ -52,29 +52,35 @@
         <aside class="panel" aria-label="Painel de telemetria da equipe">
           <header class="panel__head">
             <span class="panel__live" aria-hidden="true"></span>
-            <p>Telemetria da equipe</p>
-            <p class="panel__tag">Volta 01</p>
+            <p>Telemetria · Carro 07</p>
+            <p class="panel__tag" data-tele="volta">Volta 01 · S1</p>
           </header>
-          <svg class="trace" viewBox="0 0 600 220" role="img" aria-label="Traçado ilustrativo de velocidade ao longo de uma volta, dividido em três setores">
-            <g class="trace__grid">
-              <path d="M0 40 H600 M0 90 H600 M0 140 H600 M0 190 H600"/>
-            </g>
-            <g class="trace__sectors">
-              <path d="M200 10 V210 M400 10 V210"/>
-              <text x="12" y="24">S1</text><text x="212" y="24">S2</text><text x="412" y="24">S3</text>
-            </g>
-            <path class="trace__throttle" d="M0 70 L100 66 L120 180 L150 186 L170 120 L250 70 L262 176 L296 180 L320 100 L430 66 L444 196 L474 200 L500 130 L600 72"/>
-            <path class="trace__speed" id="trace-speed" pathLength="1" d="M0 64 L60 46 L110 40 L132 150 L152 162 L176 112 L230 62 L258 56 L280 132 L302 142 L332 84 L382 48 L430 44 L452 172 L472 180 L502 124 L560 64 L600 54"/>
-            <circle class="trace__dot" r="5">
-              <animateMotion dur="7s" repeatCount="indefinite"><mpath href="#trace-speed"/></animateMotion>
-            </circle>
-          </svg>
+          <div class="tele" aria-hidden="true">
+            <div class="tele__cell"><span class="tele__k">Velocidade</span><span class="tele__v"><b data-tele="vel">0</b><small>km/h</small></span></div>
+            <div class="tele__cell"><span class="tele__k">Marcha</span><span class="tele__v"><b data-tele="marcha">N</b></span></div>
+            <div class="tele__cell tele__cell--pedais">
+              <span class="tele__k">Pedais</span>
+              <span class="pedais">
+                <span class="pedal pedal--acel" title="Acelerador"><i data-tele="acel"></i></span>
+                <span class="pedal pedal--freio" title="Freio"><i data-tele="freio"></i></span>
+              </span>
+            </div>
+            <div class="tele__cell"><span class="tele__k">Delta</span><span class="tele__v"><b data-tele="delta">+0.000</b></span></div>
+          </div>
+          <svg class="trace" id="trace" viewBox="0 0 520 280" role="img" aria-label="Telemetria ilustrativa de uma volta: velocidade, acelerador, freio e marcha ao longo dos três setores, comparando a volta atual com a melhor volta"></svg>
+          <ul class="trace__legend" aria-hidden="true">
+            <li class="is-atual">Volta atual</li>
+            <li class="is-ref">Melhor volta <b data-tele="melhor">–</b></li>
+            <li class="is-delta">Delta</li>
+            <li class="is-acel">Acelerador</li>
+            <li class="is-freio">Freio</li>
+          </ul>
           <dl class="kpis">
             <div><dt>membros</dt><dd data-kpi="total">0</dd></div>
             <div><dt>folha mensal</dt><dd data-kpi="folha">R$ 0</dd></div>
             <div><dt>salário médio</dt><dd data-kpi="media">–</dd></div>
           </dl>
-          <p class="panel__note">Traçado ilustrativo. Os números abaixo dele vêm dos cadastros.</p>
+          <p class="panel__note">Telemetria ilustrativa, simulada no navegador. Os números acima desta nota vêm dos cadastros.</p>
         </aside>
       </div>
 
@@ -128,11 +134,27 @@
             <tbody id="tabela-funcionarios"></tbody>
           </table>
           <div class="empty" id="empty">
-            <svg class="empty__icon" viewBox="0 0 120 80" aria-hidden="true">
-              <rect x="6" y="34" width="108" height="20" rx="2"/>
-              <path d="M18 34 V20 H40 V34 M80 34 V24 H102 V34"/>
-              <circle cx="28" cy="60" r="12"/><circle cx="92" cy="60" r="12"/>
-              <path class="empty__wrench" d="M60 8 l6 6 -10 10 -6 -6 z"/>
+            <svg class="empty__car" viewBox="22 170 520 104" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M46 241 L31 227 V186 H52 V177 H97 V190 H111 V204"/>
+                <path d="M31 193 H78 L88 202 L82 213"/>
+                <path d="M117 216 L124 209 V201 L196 176 H246 V196"/>
+                <path d="M224 200 H262 C280 187 304 185 318 191 L336 207 C370 209 396 209 420 214 C450 222 480 233 505 243"/>
+                <path d="M262 204 C286 200 314 204 334 209"/>
+                <path d="M118 227 C180 215 250 210 300 212 C340 214 376 218 400 224"/>
+                <path d="M299 214 C292 226 296 240 308 250"/>
+                <path d="M470 244 H535 V264 H470 Z"/>
+                <path d="M478 253 H490"/>
+              </g>
+              <path d="M120 248 C200 251 262 254 322 251 L330 241 H364 L372 249 H389 V267 H120 Z" fill="currentColor"/>
+              <g class="empty__wheel" fill="none" stroke="currentColor">
+                <circle cx="88" cy="243" r="25" stroke-width="10"/>
+                <circle cx="88" cy="243" r="10.5" stroke-width="7"/>
+              </g>
+              <g class="empty__wheel" fill="none" stroke="currentColor">
+                <circle cx="430" cy="245" r="25" stroke-width="10"/>
+                <circle cx="430" cy="245" r="10.5" stroke-width="7"/>
+              </g>
             </svg>
             <p class="h3" id="empty-title">Box vazio.</p>
             <p class="empty__text" id="empty-text">Nenhum membro cadastrado. Cadastre o primeiro ou carregue os dados ilustrativos.</p>
@@ -318,6 +340,7 @@
   <script src="js/fotos.js"></script>
   <script src="js/Funcionario.js"></script>
   <script src="js/relatorios.js"></script>
+  <script src="js/telemetria.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
